@@ -1,0 +1,12 @@
+# Defaults. The per-environment files override only what differs.
+replicas: 1
+image:
+  repository: ghcr.io/stefanprodan/podinfo
+  tag: ""             # empty means use appVersion from Chart.yaml
+message: "Hello from the default values"
+service:
+  type: ClusterIP
+  port: 80
+resources:
+  requests: { cpu: 50m, memory: 64Mi }
+  limits: { memory: 128Mi }

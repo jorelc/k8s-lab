@@ -1,0 +1,20 @@
+# Tells Argo CD which chart in Git belongs in the staging namespace.
+# Manual sync for now: it reports drift but changes nothing until told to.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: podinfo-staging
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/jorelc/k8s-lab.git
+    targetRevision: main
+    path: 02-helm/podinfo
+    helm:
+      releaseName: podinfo
+      valueFiles:
+        - values-staging.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: staging

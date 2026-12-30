@@ -1,0 +1,5 @@
+# Production: more copies, the version already proven in staging.
+replicas: 3
+image:
+  tag: "6.7.1"
+message: "Hello from PRODUCTION"

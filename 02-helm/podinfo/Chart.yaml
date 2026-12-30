@@ -1,0 +1,6 @@
+apiVersion: v2
+name: podinfo
+description: Lab chart for the podinfo sample app
+type: application
+version: 0.1.0        # version of this chart
+appVersion: "6.7.0"   # default version of the app it deploys
